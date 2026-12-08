@@ -20,6 +20,7 @@ description: Uporabi pri dodajanju ali spreminjanju React komponent in strani v 
 
 - `npm --prefix frontend run lint`
 - `npm --prefix frontend test`
+- Pri novih ali spremenjenih kontrolah preveri dostopnost v brskalniku. Preveri vidno oznako in z njo povezano dostopno ime, zaporedje fokusa in uporabo s tipkovnico ter berljiv in uporaben prikaz na ozkem zaslonu.
 
 ## Omejitve
 

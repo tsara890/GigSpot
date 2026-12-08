@@ -81,7 +81,7 @@ Upoštevaj obstoječe arhitekturne odločitve.
 
 ## Postopek dela
 
-1. Preberi relevantno dokumentacijo in specifikacijo funkcionalnosti.
+1. Preberi relevantno dokumentacijo in specifikacijo funkcionalnosti. Pri novi uporabniški zgodbi preveri, da njena oznaka v `docs/05-uporabniske-zgodbe.md` in `docs/specs/` ni dodeljena drugi zgodbi.
 2. Preglej obstoječo implementacijo in razpoložljive skille.
 3. Upoštevaj potrjen tehnični načrt in seznam nalog.
 4. Izvedi manjše, ciljno usmerjene spremembe.
@@ -90,6 +90,8 @@ Upoštevaj obstoječe arhitekturne odločitve.
 7. Poročaj o rezultatih preverjanja in morebitnih nerešenih težavah.
 
 Ne navajaj, da je bilo preverjanje uspešno, če ukazi niso bili dejansko izvedeni.
+
+Pred ustvarjanjem sintetičnih podatkov za preverjanje v brskalniku potrdi, da aplikacija, API in podatkovna baza pripadajo lokalnemu testnemu okolju. Če tega ne moreš potrditi, zabeleži blokado in podatkov ne ustvarjaj.
 
 ## Varnost in omejitve
 

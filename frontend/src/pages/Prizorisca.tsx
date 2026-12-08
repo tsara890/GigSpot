@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Card, Empty, Field, Opozorilo, PageTitle, buttonClass, inputClass } from '../components/ui'
 import { ApiNapaka, api } from '../lib/api'
-import { filtrirajPrizorisca } from '../lib/prizorisca'
+import { filtrirajPrizorisca, razvrstiPrizorisca, type RazvrscanjePrizorisc } from '../lib/prizorisca'
 
 type Prizorisce = {
   id: number
@@ -14,16 +14,23 @@ type Prizorisce = {
 }
 
 const prazenObrazec = { ime: '', mesto: '', naslov: '', kapaciteta: '', kontaktTelefon: '', kontaktEmail: '' }
+const moznostiRazvrscanja: { vrednost: RazvrscanjePrizorisc; oznaka: string }[] = [
+  { vrednost: 'ime-asc', oznaka: 'Ime (A–Ž)' },
+  { vrednost: 'ime-desc', oznaka: 'Ime (Ž–A)' },
+  { vrednost: 'mesto-asc', oznaka: 'Mesto (A–Ž)' },
+  { vrednost: 'mesto-desc', oznaka: 'Mesto (Ž–A)' },
+]
 
 export default function Prizorisca() {
   const [prizorisca, setPrizorisca] = useState<Prizorisce[] | null>(null)
   const [iskalniNiz, setIskalniNiz] = useState('')
+  const [razvrscanje, setRazvrscanje] = useState<RazvrscanjePrizorisc>('ime-asc')
   const [odprtObrazec, setOdprtObrazec] = useState(false)
   const [obrazec, setObrazec] = useState(prazenObrazec)
   const [polja, setPolja] = useState<Record<string, string>>({})
   const [napaka, setNapaka] = useState('')
   const [posiljam, setPosiljam] = useState(false)
-  const prikazanaPrizorisca = filtrirajPrizorisca(prizorisca ?? [], iskalniNiz)
+  const prikazanaPrizorisca = razvrstiPrizorisca(filtrirajPrizorisca(prizorisca ?? [], iskalniNiz), razvrscanje)
   const iskanjeAktivno = iskalniNiz.trim() !== ''
 
   useEffect(() => {
@@ -46,7 +53,7 @@ export default function Prizorisca() {
         method: 'POST',
         body: { ...obrazec, kapaciteta: obrazec.kapaciteta === '' ? null : Number(obrazec.kapaciteta) },
       })
-      setPrizorisca((p) => [...(p ?? []), prizorisce].sort((a, b) => a.ime.localeCompare(b.ime)))
+      setPrizorisca((p) => [...(p ?? []), prizorisce])
       setObrazec(prazenObrazec)
       setOdprtObrazec(false)
     } catch (err) {
@@ -117,7 +124,7 @@ export default function Prizorisca() {
       )}
 
       {prizorisca !== null && (
-        <div className="mb-6 max-w-md">
+        <div className="mb-6 grid max-w-2xl items-end gap-4 sm:grid-cols-[1fr_auto]">
           <Field label="Išči po imenu, mestu ali naslovu">
             <input
               type="search"
@@ -125,6 +132,20 @@ export default function Prizorisca() {
               value={iskalniNiz}
               onChange={(e) => setIskalniNiz(e.target.value)}
             />
+          </Field>
+          <Field label="Razvrsti po">
+            <select
+              className={inputClass}
+              value={razvrscanje}
+              onChange={(e) => {
+                const izbira = moznostiRazvrscanja.find(({ vrednost }) => vrednost === e.target.value)
+                if (izbira) setRazvrscanje(izbira.vrednost)
+              }}
+            >
+              {moznostiRazvrscanja.map(({ vrednost, oznaka }) => (
+                <option key={vrednost} value={vrednost}>{oznaka}</option>
+              ))}
+            </select>
           </Field>
         </div>
       )}
