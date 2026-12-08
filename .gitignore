@@ -27,3 +27,6 @@ backend/src/generated/
 
 # coverage reports
 coverage/
+
+# Playwright MCP diagnostics
+.playwright-mcp/

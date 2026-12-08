@@ -1,0 +1,19 @@
+approval_policy = "on-request"
+default_permissions = "gigspot"
+
+[permissions.gigspot]
+extends = ":workspace"
+
+[permissions.gigspot.filesystem]
+glob_scan_max_depth = 6
+"~/.ssh" = "deny"
+
+[permissions.gigspot.filesystem.":workspace_roots"]
+"**/.env*" = "deny"
+"**/*.pem" = "deny"
+"**/*.key" = "deny"
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@latest", "--headless", "--isolated"]
+startup_timeout_sec = 60

@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Card, Empty, Field, Opozorilo, PageTitle, buttonClass, inputClass } from '../components/ui'
 import { ApiNapaka, api } from '../lib/api'
+import { filtrirajPrizorisca } from '../lib/prizorisca'
 
 type Prizorisce = {
   id: number
@@ -16,11 +17,14 @@ const prazenObrazec = { ime: '', mesto: '', naslov: '', kapaciteta: '', kontaktT
 
 export default function Prizorisca() {
   const [prizorisca, setPrizorisca] = useState<Prizorisce[] | null>(null)
+  const [iskalniNiz, setIskalniNiz] = useState('')
   const [odprtObrazec, setOdprtObrazec] = useState(false)
   const [obrazec, setObrazec] = useState(prazenObrazec)
   const [polja, setPolja] = useState<Record<string, string>>({})
   const [napaka, setNapaka] = useState('')
   const [posiljam, setPosiljam] = useState(false)
+  const prikazanaPrizorisca = filtrirajPrizorisca(prizorisca ?? [], iskalniNiz)
+  const iskanjeAktivno = iskalniNiz.trim() !== ''
 
   useEffect(() => {
     api<{ prizorisca: Prizorisce[] }>('/venues')
@@ -112,11 +116,32 @@ export default function Prizorisca() {
         </Card>
       )}
 
-      {prizorisca === null ? null : prizorisca.length === 0 ? (
-        !odprtObrazec && <Empty>Nimaš še dodanih prizorišč.</Empty>
-      ) : (
+      {prizorisca !== null && (
+        <div className="mb-6 max-w-md">
+          <Field label="Išči po imenu, mestu ali naslovu">
+            <input
+              type="search"
+              className={inputClass}
+              value={iskalniNiz}
+              onChange={(e) => setIskalniNiz(e.target.value)}
+            />
+          </Field>
+        </div>
+      )}
+
+      <div aria-live="polite">
+        {prizorisca !== null && iskanjeAktivno && prikazanaPrizorisca.length === 0 && (
+          <Empty>Ni prizorišč, ki ustrezajo iskanju.</Empty>
+        )}
+      </div>
+
+      {prizorisca?.length === 0 && !iskanjeAktivno && !odprtObrazec && (
+        <Empty>Nimaš še dodanih prizorišč.</Empty>
+      )}
+
+      {prikazanaPrizorisca.length > 0 && (
         <div className="grid gap-4 sm:grid-cols-2">
-          {prizorisca.map((p) => (
+          {prikazanaPrizorisca.map((p) => (
             <Card key={p.id}>
               <h3 className="font-semibold">{p.ime}</h3>
               <p className="text-sm text-muted">
