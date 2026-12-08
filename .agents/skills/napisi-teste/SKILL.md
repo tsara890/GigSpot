@@ -23,6 +23,10 @@ description: Uporabi pri pisanju, dopolnjevanju ali popravljanju avtomatiziranih
 - `npm --prefix frontend run lint`
 - `npm --prefix backend run lint`
 
+## Interakcije v brskalniku
+
+Ko je rezultat odvisen od zaporedne uporabe več kontrol, uporabi Playwright MCP za preverjanje celotnega uporabniškega toka. Po vsaki interakciji preveri vidni rezultat in vrednosti kontrol, ki se morajo ohraniti. Pri lokalnih operacijah preveri tudi, ali so sprožile nepričakovane omrežne zahteve. Uporabi potrjeno lokalno testno okolje in sintetične podatke po navodilih iz AGENTS.md ter zabeleži izvedene scenarije in njihove rezultate.
+
 ## Omejitve
 
 - Ne uporabljaj produkcijske podatkovne baze.
