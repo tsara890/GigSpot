@@ -30,3 +30,8 @@ coverage/
 
 # Playwright MCP diagnostics
 .playwright-mcp/
+
+# MCP server
+mcp-server/node_modules/
+mcp-server/dist/
+mcp-server/.env*
