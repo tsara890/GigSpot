@@ -17,3 +17,13 @@ glob_scan_max_depth = 6
 command = "npx"
 args = ["-y", "@playwright/mcp@latest", "--headless", "--isolated"]
 startup_timeout_sec = 60
+
+[mcp_servers.gigspot]
+command = "node"
+args = ["mcp-server/dist/index.js"]
+env_vars = [
+    "GIGSPOT_API_URL",
+    "GIGSPOT_AGENT_EMAIL",
+    "GIGSPOT_AGENT_PASSWORD"
+]
+startup_timeout_sec = 30
