@@ -1,0 +1,14 @@
+prefix_rule(
+    pattern = ["rm", "-rf"],
+    decision = "forbidden",
+)
+
+prefix_rule(
+    pattern = ["git", "push", "--force"],
+    decision = "forbidden",
+)
+
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+)

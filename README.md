@@ -114,7 +114,73 @@ Veja `main` je zaščitena, force push in brisanje veje sta onemogočena.
 
 - **Lint:** preverjanje kakovosti kode frontenda in backenda z Oxlint.
 - **Build:** gradnja aplikacije, predpomnjenje odvisnosti in shranjevanje rezultatov gradnje kot artefaktov.
-- **Test:** izvajanje 15 avtomatiziranih testov z Vitest in shranjevanje poročil o pokritosti kode.
+- **Test:** izvajanje 26 (19 za frontend in 7 za backend) avtomatiziranih testov z Vitest in shranjevanje poročil o pokritosti kode.
 - **Deploy:** samodejna namestitev frontenda na Netlify in backenda na Railway z uporabo artefaktov iz faze build.
 
 Cevovod se sproži ob vsakem pull requestu v vejo main in ob vsakem pushu na main. Namestitev se izvede samo ob pushu na main, če so vse predhodne faze uspešne. Veja main je zaščitena z obveznimi preverjanji lint, build in test.
+
+## Agentno programiranje
+
+### Izbrano orodje
+
+Za agentno programiranje uporabljamo OpenAI Codex CLI.
+
+Namestitev:
+
+```bash
+npm install -g @openai/codex
+```
+
+Prijava:
+
+```bash
+codex login
+```
+
+Zagon iz korenskega direktorija projekta:
+
+```bash
+codex
+```
+
+Pri razvoju funkcionalnosti US-16 je bil uporabljen model GPT-6.2-Sol z nastavitvijo reasoning effort Low.
+
+### Datoteke za agenta
+
+| Datoteka ali direktorij | Namen |
+|---|---|
+| `AGENTS.md` | Navodila, projektni kontekst, konvencije in ukazi za preverjanje kakovosti kode. |
+| `.agents/skills/dodaj-komponento/SKILL.md` | Postopek dodajanja in spreminjanja komponent. |
+| `.agents/skills/napisi-teste/SKILL.md` | Postopek pisanja avtomatiziranih testov. |
+| `.codex/config.toml` | Varnostni profil in konfiguracija Playwright MCP. |
+| `.codex/rules/default.rules` | Pravila za omejevanje nevarnih ukazov. |
+| `.codex/hooks.json` | Konfiguracija avtomatskega preverjanja kode. |
+| `.codex/hooks/lint.sh` | Skripta za lint spremenjenih datotek. |
+| `docs/adr/` | Arhitekturne odločitve. |
+| `docs/specs/` | Specifikacije, tehnični načrti in implementacijske naloge. |
+
+### Varnost in povratne informacije
+
+Agent uporablja omejeno izvajalno okolje (sandbox), ki omejuje dostop do občutljivih datotek. Pravila določajo prepovedane nevarne ukaze.
+
+Hook PostToolUse po urejanju izvorne kode prek apply_patch samodejno zažene Oxlint za spremenjene datoteke.
+
+Pred oddajo sprememb mora agent samostojno izvesti lint, teste in gradnjo projekta.
+
+### MCP
+
+Playwright MCP omogoča preverjanje uporabniškega vmesnika v brskalniku. Za uporabo mora biti nameščen Google Chrome.
+
+Povezavo preverimo z ukazom `/mcp` znotraj Codexa.
+
+Za preverjanje aplikacije morajo biti zagnani lokalna podatkovna baza, frontend in backend. Zaradi omejitev sandboxa je lahko potreben ročni zagon teh storitev.
+
+### Razvojni postopek
+
+Razvoj novih funkcionalnosti poteka po specifikacijskem toku:
+
+1. Priprava specifikacije (spec.md).
+2. Priprava in potrditev tehničnega načrta (plan.md).
+3. Razdelitev implementacijskih nalog (tasks.md).
+4. Implementacija z agentom in preverjanje kakovosti.
+5. Ročni pregled sprememb in pull request.
